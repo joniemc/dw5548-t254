@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const pool = require('../config/bd');
+const authMiddleware = require('../middleware/AuthMiddleware');
 
 function validarCategoriaExistente(nombre) {
 
@@ -24,7 +25,8 @@ function validarCategoriaExistente(nombre) {
 
 }
 
-router.get('/categorias',(req, res)=>{
+router.get('/categorias',authMiddleware,(req, res)=>{
+
     const sql = 'SELECT Id, Nombre FROM Categoria';
     
     pool.query(sql,(err, results)=>{
@@ -37,7 +39,8 @@ router.get('/categorias',(req, res)=>{
     });
 });
 
-router.post('/categorias',async (req, res)=>{
+router.post('/categorias',authMiddleware,async (req, res)=>{
+
     const categoria = req.body;
 
     const sql = "INSERT INTO Categoria (Nombre) VALUES(?)";
@@ -72,7 +75,8 @@ router.post('/categorias',async (req, res)=>{
 
 });
 
-router.put('/categorias/:id',async (req, res)=>{
+router.put('/categorias/:id',authMiddleware,async (req, res)=>{
+   
     const categoria = req.body;
     categoria.Id = req.params.id;
 
@@ -100,7 +104,7 @@ router.put('/categorias/:id',async (req, res)=>{
     }
 });
 
-router.delete('/categorias/:Id',(req, res)=>{
+router.delete('/categorias/:Id',authMiddleware, (req, res)=>{
     const Id = req.params.Id;
 
     const sql = 'DELETE FROM Categoria WHERE Id = ?';
