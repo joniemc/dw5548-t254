@@ -31,7 +31,9 @@ router.post('/login',async (req,res)=>{
             return res.status(401).json({status:401,message:'Credenciales invalidas...'});
         }
         
-        return res.status(200).json({status:200,message:'Login exitoso...'})
+        const token = jwt.sign({username: cUser.NombreUsuario, email: cUser.CorreoElectronico},process.env.JWT_SECRET_KEY,{expiresIn: '1h'});
+
+        return res.status(200).json({status:200,message:'Login exitoso...', data: token})
         
     });
 
