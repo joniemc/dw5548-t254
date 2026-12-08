@@ -1,5 +1,6 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
+const cors = require('cors');
 const app = express();
 
 require('dotenv').config();
@@ -10,6 +11,7 @@ const categoryRoute = require('./routes/CategoryRoute');
 const authRoute = require('./routes/AuthRoute');
 
 app.use(express.json());
+app.use(cors());
 
 app.use('/api/', categoryRoute);
 app.use('/api/', authRoute);
