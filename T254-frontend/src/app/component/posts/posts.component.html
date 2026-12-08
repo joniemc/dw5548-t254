@@ -1,0 +1,33 @@
+<section class="posts">
+  <header class="posts__header">
+    <div>
+      <h2>Posts</h2>
+      <p>Consumo del servicio api/posts expuesto por el backend.</p>
+    </div>
+    <button type="button" (click)="loadPosts()">Recargar</button>
+  </header>
+
+  <p *ngIf="isLoading" class="posts__state">Cargando posts...</p>
+  <p *ngIf="errorMessage" class="posts__error">{{ errorMessage }}</p>
+
+  <div *ngIf="!isLoading && posts.length > 0" class="posts__grid">
+    <article *ngFor="let post of pagedPosts" class="post-card">
+      <div class="post-card__meta">
+        <span class="post-card__id">#{{ post.id }}</span>
+        <span class="post-card__user">Usuario {{ post.userId }}</span>
+      </div>
+      <h3 class="post-card__title">{{ post.title }}</h3>
+      <p class="post-card__body">{{ post.body }}</p>
+    </article>
+  </div>
+
+  <nav *ngIf="!isLoading && posts.length > pageSize" class="posts__pagination" aria-label="Paginación de posts">
+    <button type="button" (click)="previousPage()" [disabled]="currentPage === 1">Anterior</button>
+    <span class="posts__pagination-info">Página {{ currentPage }} de {{ totalPages }}</span>
+    <button type="button" (click)="nextPage()" [disabled]="currentPage === totalPages">Siguiente</button>
+  </nav>
+
+  <p *ngIf="!isLoading && !errorMessage && posts.length === 0" class="posts__state">
+    No hay posts disponibles para mostrar.
+  </p>
+</section>
